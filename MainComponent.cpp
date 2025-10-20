@@ -5,7 +5,7 @@ MainComponent::MainComponent()
     formatManager.registerBasicFormats();
 
     // Add buttons
-    for (auto* btn : { &loadButton, &restartButton , & stopButton})
+    for (auto* btn : { &loadButton, &restartButton , & stopButton,&muteButton})
     {
         btn->addListener(this);
         addAndMakeVisible(btn);
@@ -52,8 +52,8 @@ void MainComponent::resized()
     loadButton.setBounds(20, y, 100, 40);
     restartButton.setBounds(140, y, 80, 40);
     stopButton.setBounds(240, y, 80, 40);
-    /*prevButton.setBounds(340, y, 80, 40);
-    nextButton.setBounds(440, y, 80, 40);*/
+    muteButton.setBounds(340, y, 80, 40);
+   // nextButton.setBounds(440, y, 80, 40);
 
     volumeSlider.setBounds(20, 100, getWidth() - 40, 30);
 }
@@ -109,6 +109,25 @@ void MainComponent::buttonClicked(juce::Button* button)
         transportSource.stop();
         transportSource.setPosition(0.0);
     }
+    if (button == &muteButton)
+    {
+        if (!isMuted)
+        {
+            lastVolume = volumeSlider.getValue();
+            transportSource.setGain(0.0f);
+            volumeSlider.setEnabled(false);
+            muteButton.setButtonText("Unmute");
+            isMuted = true;
+        }
+        else
+        {
+            transportSource.setGain((float)lastVolume);
+            volumeSlider.setEnabled(true);
+            muteButton.setButtonText("Mute");
+            isMuted = false;
+        }
+    }
+
 
 }
 

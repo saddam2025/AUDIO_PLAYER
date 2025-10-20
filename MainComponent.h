@@ -34,8 +34,10 @@ private:
     juce::TextButton loadButton { "Load Files" };
     juce::TextButton restartButton { "Restart" };
     juce::TextButton stopButton { "Stop" };
+    juce::TextButton muteButton{ "Mute" };
     juce::Slider volumeSlider;
-
+    bool isMuted = false;    
+    double lastVolume = 0.5;
     //void loadTrack(const juce::File& file);
     std::unique_ptr<juce::FileChooser> fileChooser;
 
