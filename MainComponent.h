@@ -35,6 +35,10 @@ private:
     juce::TextButton restartButton { "Restart" };
     juce::TextButton stopButton { "Stop" };
     juce::TextButton muteButton{ "Mute" };
+    juce::TextButton playButtom { "Play" };
+    juce::TextButton pauseButtom { "Pause" };
+    juce::TextButton gotostartButtom{"go to start"};
+    juce::TextButton endButtom {"end"};
     juce::Slider volumeSlider;
     bool isMuted = false;    
     double lastVolume = 0.5;
