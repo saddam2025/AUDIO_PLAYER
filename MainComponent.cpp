@@ -5,7 +5,7 @@ MainComponent::MainComponent()
     formatManager.registerBasicFormats();
 
     // Add buttons
-    for (auto* btn : { &loadButton, &restartButton , & stopButton,&muteButton})
+    for (auto* btn : { &loadButton, &restartButton , & stopButton , &muteButton ,&playButtom , & pauseButtom , & gotostartButtom , & endButtom})
     {
         btn->addListener(this);
         addAndMakeVisible(btn);
@@ -52,8 +52,13 @@ void MainComponent::resized()
     loadButton.setBounds(20, y, 100, 40);
     restartButton.setBounds(140, y, 80, 40);
     stopButton.setBounds(240, y, 80, 40);
-    muteButton.setBounds(340, y, 80, 40);
-   // nextButton.setBounds(440, y, 80, 40);
+    playButtom.setBounds(340, y, 80, 40);
+    pauseButtom.setBounds(440, y, 80, 40);
+    gotostartButtom.setBounds(540, y, 100, 40);
+    endButtom.setBounds(660, y, 80, 40);
+    muteButton.setBounds(760, y, 80, 40);
+    /*prevButton.setBounds(340, y, 80, 40);
+    nextButton.setBounds(440, y, 80, 40);*/
 
     volumeSlider.setBounds(20, 100, getWidth() - 40, 30);
 }
@@ -102,12 +107,29 @@ void MainComponent::buttonClicked(juce::Button* button)
     if (button == &restartButton)
     {
         transportSource.start();
+        transportSource.setPosition(0.0);
     }
 
     if (button == &stopButton)
     {
         transportSource.stop();
         transportSource.setPosition(0.0);
+    }
+    if (button == &playButtom) {
+       double currrentpos= transportSource.getCurrentPosition();
+        transportSource.setPosition(currrentpos);
+        transportSource.start();
+    }
+    if (button == &pauseButtom) {
+        transportSource.stop();
+    }
+    if (button == &gotostartButtom) {
+        transportSource.setPosition(0.0);
+        transportSource.stop();
+    }
+    if (button == &endButtom) {
+        double total=transportSource.getLengthInSeconds();
+        transportSource.setPosition(total);
     }
     if (button == &muteButton)
     {
@@ -128,7 +150,6 @@ void MainComponent::buttonClicked(juce::Button* button)
         }
     }
 
-
 }
 
 void MainComponent::sliderValueChanged(juce::Slider* slider)
@@ -136,4 +157,3 @@ void MainComponent::sliderValueChanged(juce::Slider* slider)
     if (slider == &volumeSlider)
         transportSource.setGain((float)slider->getValue());
 }
-
