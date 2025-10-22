@@ -1,0 +1,43 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"C:/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/extras/Build/juceaide/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 174,
+				"parent" : 0
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "bin/JUCE-8.0.10",
+			"paths" : 
+			[
+				"out/build/x64-Debug/JUCE/tools/extras/Build/juceaide/juceaide_artefacts/Custom/juceaide.exe"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "JUCE/extras/Build/juceaide",
+		"source" : "C:/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/extras/Build/juceaide"
+	}
+}

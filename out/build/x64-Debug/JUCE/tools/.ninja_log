@@ -1,0 +1,14 @@
+# ninja log v6
+131	1269	7828573160503909	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/JUCE/tools/CMakeFiles/cmake.verify_globs	de9739d824b50768
+992	31836	7827642150741502	extras/Build/juceaide/CMakeFiles/juceaide.dir/Main.cpp.obj	c868606d95bc0b20
+1145	5140	7827642152271894	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Sheenbidi.c.obj	a64389b3f0026a6f
+31847	32551	7827642459289912	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core_CompilationTime.cpp.obj	2d1838468ce7b006
+221969	224361	7827644360512881	extras/Build/juceaide/juceaide_artefacts/Custom/juceaide.exe	f6e58523a04ed16c
+5194	29610	7827642192762151	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_events/juce_events.cpp.obj	7d7353fee72d34d5
+1017	33099	7827642151001573	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/juce_build_tools/juce_build_tools.cpp.obj	4db2c06691d9fd9f
+32559	46068	7827642466411703	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_data_structures/juce_data_structures.cpp.obj	40054e451cf15f57
+29618	94194	7827642437004244	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core.cpp.obj	8823f1bdab831d09
+1075	178593	7827642151572022	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics.cpp.obj	55ce39396aa486c6
+1110	208307	7827642151911787	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.obj	39b0ef57146f1404
+1045	221961	7827642151271783	extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_gui_basics/juce_gui_basics.cpp.obj	1f0f16c8fabe2663
+155	1276	7828573639846416	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/JUCE/tools/CMakeFiles/cmake.verify_globs	de9739d824b50768

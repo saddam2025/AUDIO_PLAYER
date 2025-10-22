@@ -2,22 +2,8 @@
 
 MainComponent::MainComponent()
 {
-    formatManager.registerBasicFormats();
-
-    // Add buttons
-    for (auto* btn : { &loadButton, &restartButton , & stopButton , &muteButton ,&playButtom , & pauseButtom , & gotostartButtom , & endButtom})
-    {
-        btn->addListener(this);
-        addAndMakeVisible(btn);
-    }
-
-    // Volume slider
-    volumeSlider.setRange(0.0, 1.0, 0.01);
-    volumeSlider.setValue(0.5);
-    volumeSlider.addListener(this);
-    addAndMakeVisible(volumeSlider);
-
-    setSize(500, 250);
+    addAndMakeVisible(&playerGUI);
+    setSize(600, 200);
     setAudioChannels(0, 2);
 }
 
@@ -28,132 +14,25 @@ MainComponent::~MainComponent()
 
 void MainComponent::prepareToPlay(int samplesPerBlockExpected, double sampleRate)
 {
-    transportSource.prepareToPlay(samplesPerBlockExpected, sampleRate);
+    playerGUI.prepareToPlay(samplesPerBlockExpected, sampleRate);
 }
 
 void MainComponent::getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill)
 {
-    transportSource.getNextAudioBlock(bufferToFill);
+    playerGUI.getNextAudioBlock(bufferToFill);
 }
 
 void MainComponent::releaseResources()
 {
-    transportSource.releaseResources();
+    playerGUI.releaseResources();
 }
 
 void MainComponent::paint(juce::Graphics& g)
 {
-    g.fillAll(juce::Colours::darkgrey);
+    g.fillAll(juce::Colours::black);
 }
 
 void MainComponent::resized()
 {
-    int y = 20;
-    loadButton.setBounds(20, y, 100, 40);
-    restartButton.setBounds(140, y, 80, 40);
-    stopButton.setBounds(240, y, 80, 40);
-    playButtom.setBounds(340, y, 80, 40);
-    pauseButtom.setBounds(440, y, 80, 40);
-    gotostartButtom.setBounds(540, y, 100, 40);
-    endButtom.setBounds(660, y, 80, 40);
-    muteButton.setBounds(760, y, 80, 40);
-    /*prevButton.setBounds(340, y, 80, 40);
-    nextButton.setBounds(440, y, 80, 40);*/
-
-    volumeSlider.setBounds(20, 100, getWidth() - 40, 30);
-}
-
-void MainComponent::buttonClicked(juce::Button* button)
-{
-    if (button == &loadButton)
-    {
-        juce::FileChooser chooser("Select audio files...",
-            juce::File{},
-            "*.wav;*.mp3");
-
-        fileChooser = std::make_unique<juce::FileChooser>(
-            "Select an audio file...",
-            juce::File{},
-            "*.wav;*.mp3");
-
-        fileChooser->launchAsync(
-            juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
-            [this](const juce::FileChooser& fc)
-            {
-                auto file = fc.getResult();
-                if (file.existsAsFile())
-                {
-                    if (auto* reader = formatManager.createReaderFor(file))
-                    {
-                        // 🔑 Disconnect old source first
-                        transportSource.stop();
-                        transportSource.setSource(nullptr);
-                        readerSource.reset();
-
-                        // Create new reader source
-                        readerSource = std::make_unique<juce::AudioFormatReaderSource>(reader, true);
-
-                        // Attach safely
-                        transportSource.setSource(readerSource.get(),
-                            0,
-                            nullptr,
-                            reader->sampleRate);
-                        transportSource.start();
-                    }
-                }
-            });
-    }
-
-    if (button == &restartButton)
-    {
-        transportSource.start();
-        transportSource.setPosition(0.0);
-    }
-
-    if (button == &stopButton)
-    {
-        transportSource.stop();
-        transportSource.setPosition(0.0);
-    }
-    if (button == &playButtom) {
-       double currrentpos= transportSource.getCurrentPosition();
-        transportSource.setPosition(currrentpos);
-        transportSource.start();
-    }
-    if (button == &pauseButtom) {
-        transportSource.stop();
-    }
-    if (button == &gotostartButtom) {
-        transportSource.setPosition(0.0);
-        transportSource.stop();
-    }
-    if (button == &endButtom) {
-        double total=transportSource.getLengthInSeconds();
-        transportSource.setPosition(total);
-    }
-    if (button == &muteButton)
-    {
-        if (!isMuted)
-        {
-            lastVolume = volumeSlider.getValue();
-            transportSource.setGain(0.0f);
-            volumeSlider.setEnabled(false);
-            muteButton.setButtonText("Unmute");
-            isMuted = true;
-        }
-        else
-        {
-            transportSource.setGain((float)lastVolume);
-            volumeSlider.setEnabled(true);
-            muteButton.setButtonText("Mute");
-            isMuted = false;
-        }
-    }
-
-}
-
-void MainComponent::sliderValueChanged(juce::Slider* slider)
-{
-    if (slider == &volumeSlider)
-        transportSource.setGain((float)slider->getValue());
+    playerGUI.setBounds(getLocalBounds());
 }
