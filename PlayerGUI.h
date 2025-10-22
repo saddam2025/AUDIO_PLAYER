@@ -31,8 +31,12 @@ private:
     juce::TextButton playButton{ "Play" };
     juce::TextButton pauseButton{ "Pause" };
     juce::TextButton muteButton{ "Mute" };
+    bool isMuted = false;
+    double lastVolume = 0.5;
 
     juce::TextButton loopButton{ "Loop" };
 
+
     std::unique_ptr<juce::FileChooser> fileChooser;
+
 };

@@ -56,7 +56,23 @@ void PlayerGUI::buttonClicked(juce::Button* button)
     else if (button == &stopButton) { playerAudio.stop(); }
     else if (button == &playButton) { playerAudio.play(); }
     else if (button == &pauseButton) { playerAudio.pause(); }
-    else if (button == &muteButton) {}
+    else if (button == &muteButton) {
+        if (!isMuted)
+        {
+            lastVolume = volumeSlider.getValue();
+            playerAudio.setGain(0.0f);
+            volumeSlider.setEnabled(false);
+            muteButton.setButtonText("Unmute");
+            isMuted = true;
+        }
+        else
+        {
+            playerAudio.setGain((float)lastVolume);
+            volumeSlider.setEnabled(true);
+            muteButton.setButtonText("Mute");
+            isMuted = false;
+        }
+    }
     else if (button == &loopButton)
     {
         playerAudio.setLooping(loopButton.getToggleState());
