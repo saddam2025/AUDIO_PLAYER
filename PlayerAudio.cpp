@@ -12,7 +12,18 @@ void PlayerAudio::stop() { transportSource.stop(); transportSource.setPosition(0
 void PlayerAudio::restart() { transportSource.setPosition(0.0); transportSource.start(); }
 void PlayerAudio::setGain(float gain) { transportSource.setGain(gain); }
 void PlayerAudio::setLooping(bool shouldLoop) { isLooping = shouldLoop; }
+void PlayerAudio::goToStart()
+{
+    transportSource.setPosition(0.0);
+    transportSource.stop();
+}
 
+void PlayerAudio::goToEnd()
+{
+    double totalLength = transportSource.getLengthInSeconds();
+    transportSource.setPosition(totalLength);
+    transportSource.stop();
+}
 bool PlayerAudio::loadFile(const juce::File& file)
 {
     if (auto* reader = formatManager.createReaderFor(file))

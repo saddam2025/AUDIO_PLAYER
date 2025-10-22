@@ -2,7 +2,8 @@
 
 PlayerGUI::PlayerGUI()
 {
-    for (auto* btn : { &loadButton, &restartButton , &stopButton, &playButton, &pauseButton, &muteButton, &loopButton })
+    
+    for (auto* btn : { &loadButton, &restartButton , &stopButton, &playButton, &pauseButton, &muteButton, &loopButton, &endButton, &gotostartButton })
     {
         btn->addListener(this);
         addAndMakeVisible(btn);
@@ -35,9 +36,10 @@ void PlayerGUI::resized()
     y += 50;
     muteButton.setBounds(20, y, 80, 40);
     loopButton.setBounds(110, y, 80, 40);
-    volumeSlider.setBounds(200, y, getWidth() - 220, 30);
+    gotostartButton.setBounds(200, y, 100, 40);
+    endButton.setBounds(310, y, 80, 40);
+    volumeSlider.setBounds(400, y + 5, getWidth() - 420, 30);
 }
-
 void PlayerGUI::buttonClicked(juce::Button* button)
 {
     if (button == &loadButton)
@@ -51,6 +53,14 @@ void PlayerGUI::buttonClicked(juce::Button* button)
                     playerAudio.loadFile(file);
                 }
             });
+    }
+    else if (button == &gotostartButton)
+    {
+        playerAudio.goToStart();
+    }
+    else if (button == &endButton)
+    {
+        playerAudio.goToEnd();
     }
     else if (button == &restartButton) { playerAudio.restart(); }
     else if (button == &stopButton) { playerAudio.stop(); }

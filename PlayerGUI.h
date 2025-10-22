@@ -26,6 +26,9 @@ private:
     juce::TextButton loadButton{ "Load" };
     juce::TextButton restartButton{ "Restart" };
     juce::TextButton stopButton{ "Stop" };
+    juce::TextButton gotostartButton{ "Go to Start" };
+    juce::TextButton endButton{ "End" };
+    std::unique_ptr<juce::FileChooser> fileChooser;
     juce::Slider volumeSlider;
 
     juce::TextButton playButton{ "Play" };
@@ -36,7 +39,5 @@ private:
 
     juce::TextButton loopButton{ "Loop" };
 
-
-    std::unique_ptr<juce::FileChooser> fileChooser;
 
 };

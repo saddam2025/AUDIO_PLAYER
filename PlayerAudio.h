@@ -6,6 +6,8 @@ class PlayerAudio : public juce::Timer
 public:
     PlayerAudio();
 
+    void goToStart();
+    void goToEnd();
     void play();
     void stop();
     void pause();
