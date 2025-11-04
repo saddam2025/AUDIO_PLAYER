@@ -2,8 +2,13 @@
 
 PlayerGUI::PlayerGUI()
 {
-    
-    for (auto* btn : { &loadButton, &restartButton , &stopButton, &playButton, &pauseButton, &muteButton, &loopButton, &endButton, &gotostartButton })
+    formatManager.registerBasicFormats();
+
+    // Add all buttons to the component
+    for (auto* btn : { &loadButton, &loadMultipleButton, &restartButton, &stopButton,
+                       &playButton, &pauseButton, &muteButton, &loopButton,
+                       &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
+                       &clearPlaylistButton, &removeTrackButton })
     {
         btn->addListener(this);
         addAndMakeVisible(btn);
@@ -11,48 +16,245 @@ PlayerGUI::PlayerGUI()
 
     loopButton.setClickingTogglesState(true);
 
+    // Volume slider setup
     volumeSlider.setRange(0.0, 1.0, 0.01);
     volumeSlider.setValue(0.5);
     volumeSlider.addListener(this);
     addAndMakeVisible(volumeSlider);
+
+    // Speed slider setup
+    speedSlider.setRange(0.5, 2.0, 0.01);
+    speedSlider.setValue(1.0);
+    speedSlider.addListener(this);
+    addAndMakeVisible(speedSlider);
+
+    // Labels setup
+    volumeLabel.setText("Volume", juce::dontSendNotification);
+    volumeLabel.attachToComponent(&volumeSlider, true);
+    addAndMakeVisible(volumeLabel);
+
+    speedLabel.setText("Speed", juce::dontSendNotification);
+    speedLabel.attachToComponent(&speedSlider, true);
+    addAndMakeVisible(speedLabel);
+
+    volumeLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    speedLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    volumeLabel.setFont(juce::Font(16.0f, juce::Font::bold));
+    speedLabel.setFont(juce::Font(16.0f, juce::Font::bold));
+
+    setOpaque(true);
+
+    // Slider colors
+    volumeSlider.setColour(juce::Slider::thumbColourId, juce::Colours::mediumpurple);
+    volumeSlider.setColour(juce::Slider::trackColourId, juce::Colours::purple);
+    volumeSlider.setColour(juce::Slider::backgroundColourId, juce::Colours::darkgrey);
+
+    speedSlider.setColour(juce::Slider::thumbColourId, juce::Colours::orchid);
+    speedSlider.setColour(juce::Slider::trackColourId, juce::Colours::mediumorchid);
+    speedSlider.setColour(juce::Slider::backgroundColourId, juce::Colours::darkgrey);
+
+    // Metadata label
+    metadatalabel.setColour(juce::Label::textColourId, juce::Colours::purple);
+    metadatalabel.setFont(juce::Font(20.0f, juce::Font::bold));
+    metadatalabel.setJustificationType(juce::Justification::centred);
+    metadatalabel.setText("No file loaded", juce::dontSendNotification);
+    addAndMakeVisible(metadatalabel);
+
+    // Button colors
+    for (auto* btn : { &loadButton, &loadMultipleButton, &restartButton, &stopButton,
+                       &playButton, &pauseButton, &muteButton, &loopButton,
+                       &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
+                       &clearPlaylistButton, &removeTrackButton })
+    {
+        btn->setColour(juce::TextButton::buttonColourId, juce::Colour(70, 40, 120));
+        btn->setColour(juce::TextButton::textColourOffId, juce::Colours::white);
+    }
+
+    // Playlist table setup
+    playlistTable.setModel(this);
+    playlistTable.getHeader().addColumn("Track", 1, 50, 50, -1, juce::TableHeaderComponent::notResizable);
+    playlistTable.getHeader().addColumn("Filename", 2, 300, 100, -1, juce::TableHeaderComponent::notResizable);
+    playlistTable.setColour(juce::ListBox::backgroundColourId, juce::Colour(40, 40, 50));
+    playlistTable.setColour(juce::ListBox::outlineColourId, juce::Colours::purple);
+    addAndMakeVisible(playlistTable);
+
+    thumbnail.addChangeListener(this);
+    playerAudio.addChangeListener(this);
 }
 
 PlayerGUI::~PlayerGUI() {}
 
 void PlayerGUI::paint(juce::Graphics& g)
 {
-    g.fillAll(juce::Colours::darkgrey);
+    g.fillAll(juce::Colour(25, 25, 35));
+
+    int controlAreaHeight = 220;
+    auto waveformArea = getLocalBounds()
+        .withTop(controlAreaHeight)
+        .withBottom(getHeight() - 200) // Leave space for playlist
+        .reduced(20, 10);
+
+    if (thumbnail.getTotalLength() > 0.0)
+    {
+        g.setColour(juce::Colours::lightblue);
+        thumbnail.drawChannels(g, waveformArea, 0.0, thumbnail.getTotalLength(), 1.0f);
+
+        auto audioLength = playerAudio.getTotalLength();
+        if (audioLength > 0.0)
+        {
+            auto currentPosition = playerAudio.getCurrentPosition();
+            auto xPos = waveformArea.getX() + (int)(waveformArea.getWidth() * (currentPosition / audioLength));
+            g.setColour(juce::Colours::red);
+            g.drawLine((float)xPos, (float)waveformArea.getY(), (float)xPos, (float)waveformArea.getBottom(), 3.0f);
+        }
+    }
+    else
+    {
+        g.setColour(juce::Colours::white);
+        g.drawFittedText("No audio loaded", waveformArea, juce::Justification::centred, 1);
+    }
 }
 
 void PlayerGUI::resized()
 {
     int y = 20;
+    metadatalabel.setBounds(getWidth() - 250, 20, 230, 30);
+
+    // First row of buttons
     loadButton.setBounds(20, y, 100, 40);
-    playButton.setBounds(130, y, 80, 40);
-    pauseButton.setBounds(220, y, 80, 40);
-    stopButton.setBounds(310, y, 80, 40);
-    restartButton.setBounds(400, y, 80, 40);
+    loadMultipleButton.setBounds(130, y, 120, 40);
+    playButton.setBounds(260, y, 80, 40);
+    pauseButton.setBounds(350, y, 80, 40);
+    stopButton.setBounds(440, y, 80, 40);
 
     y += 50;
-    muteButton.setBounds(20, y, 80, 40);
-    loopButton.setBounds(110, y, 80, 40);
-    gotostartButton.setBounds(200, y, 100, 40);
-    endButton.setBounds(310, y, 80, 40);
-    volumeSlider.setBounds(400, y + 5, getWidth() - 420, 30);
+    // Second row
+    restartButton.setBounds(20, y, 100, 40);
+    muteButton.setBounds(130, y, 80, 40);
+    loopButton.setBounds(220, y, 80, 40);
+    gotostartButton.setBounds(310, y, 100, 40);
+    endButton.setBounds(420, y, 80, 40);
+
+    y += 50;
+    // Third row - playlist controls
+    prevTrackButton.setBounds(20, y, 100, 40);
+    nextTrackButton.setBounds(130, y, 100, 40);
+    removeTrackButton.setBounds(240, y, 120, 40);
+    clearPlaylistButton.setBounds(370, y, 130, 40);
+
+    y += 50;
+    // Volume slider
+    volumeLabel.setBounds(20, y, 80, 30);
+    volumeSlider.setBounds(100, y, getWidth() - 120, 30);
+
+    y += 50;
+    // Speed slider
+    speedLabel.setBounds(20, y, 80, 30);
+    speedSlider.setBounds(100, y, getWidth() - 120, 30);
+
+    // Playlist table at the bottom
+    playlistTable.setBounds(20, getHeight() - 180, getWidth() - 40, 160);
 }
+
 void PlayerGUI::buttonClicked(juce::Button* button)
 {
     if (button == &loadButton)
     {
-        fileChooser = std::make_unique<juce::FileChooser>("Select audio file...", juce::File{}, "*.wav;*.mp3");
-        fileChooser->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
-            [this](const juce::FileChooser& fc) {
+        fileChooser = std::make_unique<juce::FileChooser>(
+            "Select an audio file...",
+            juce::File{},
+            "*.wav;*.mp3;*.flac;*.ogg;*.aac");
+
+        fileChooser->launchAsync(
+            juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+            [this](const juce::FileChooser& fc)
+            {
                 auto file = fc.getResult();
                 if (file.existsAsFile())
                 {
-                    playerAudio.loadFile(file);
+                    playlist.add(file);
+                    currentTrackIndex = playlist.size() - 1;
+                    playlistTable.updateContent();
+                    loadTrack(currentTrackIndex);
                 }
             });
+    }
+    else if (button == &loadMultipleButton)
+    {
+        fileChooser = std::make_unique<juce::FileChooser>(
+            "Select audio files...",
+            juce::File{},
+            "*.wav;*.mp3;*.flac;*.ogg;*.aac");
+
+        fileChooser->launchAsync(
+            juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::canSelectMultipleItems,
+            [this](const juce::FileChooser& fc)
+            {
+                auto files = fc.getResults();
+                if (files.size() > 0)
+                {
+                    for (auto& file : files)
+                    {
+                        if (file.existsAsFile())
+                            playlist.add(file);
+                    }
+
+                    if (currentTrackIndex == -1 && playlist.size() > 0)
+                    {
+                        currentTrackIndex = 0;
+                        loadTrack(currentTrackIndex);
+                    }
+
+                    playlistTable.updateContent();
+                }
+            });
+    }
+    else if (button == &nextTrackButton)
+    {
+        selectNextTrack();
+    }
+    else if (button == &prevTrackButton)
+    {
+        selectPreviousTrack();
+    }
+    else if (button == &removeTrackButton)
+    {
+        auto selected = playlistTable.getSelectedRow();
+        if (selected >= 0 && selected < playlist.size())
+        {
+            playlist.remove(selected);
+
+            if (selected == currentTrackIndex)
+            {
+                if (playlist.size() > 0)
+                {
+                    currentTrackIndex = juce::jmin(selected, playlist.size() - 1);
+                    loadTrack(currentTrackIndex);
+                }
+                else
+                {
+                    currentTrackIndex = -1;
+                    playerAudio.stop();
+                    metadatalabel.setText("Playlist empty", juce::dontSendNotification);
+                }
+            }
+            else if (selected < currentTrackIndex)
+            {
+                currentTrackIndex--;
+            }
+
+            playlistTable.updateContent();
+        }
+    }
+    else if (button == &clearPlaylistButton)
+    {
+        playlist.clear();
+        currentTrackIndex = -1;
+        playerAudio.stop();
+        playlistTable.updateContent();
+        metadatalabel.setText("Playlist cleared", juce::dontSendNotification);
+        thumbnail.clear();
+        repaint();
     }
     else if (button == &gotostartButton)
     {
@@ -62,11 +264,24 @@ void PlayerGUI::buttonClicked(juce::Button* button)
     {
         playerAudio.goToEnd();
     }
-    else if (button == &restartButton) { playerAudio.restart(); }
-    else if (button == &stopButton) { playerAudio.stop(); }
-    else if (button == &playButton) { playerAudio.play(); }
-    else if (button == &pauseButton) { playerAudio.pause(); }
-    else if (button == &muteButton) {
+    else if (button == &restartButton)
+    {
+        playerAudio.restart();
+    }
+    else if (button == &stopButton)
+    {
+        playerAudio.stop();
+    }
+    else if (button == &playButton)
+    {
+        playerAudio.play();
+    }
+    else if (button == &pauseButton)
+    {
+        playerAudio.pause();
+    }
+    else if (button == &muteButton)
+    {
         if (!isMuted)
         {
             lastVolume = volumeSlider.getValue();
@@ -92,7 +307,65 @@ void PlayerGUI::buttonClicked(juce::Button* button)
 void PlayerGUI::sliderValueChanged(juce::Slider* slider)
 {
     if (slider == &volumeSlider)
-        playerAudio.setGain((float)slider->getValue());
+    {
+        if (isMuted)
+        {
+            volumeSlider.setEnabled(true);
+            muteButton.setButtonText("Mute");
+            isMuted = false;
+        }
+        lastVolume = slider->getValue();
+        playerAudio.setGain((float)lastVolume);
+    }
+    else if (slider == &speedSlider)
+    {
+        playerAudio.setSpeed(slider->getValue());
+    }
+}
+
+void PlayerGUI::loadTrack(int trackIndex)
+{
+    if (trackIndex >= 0 && trackIndex < playlist.size())
+    {
+        auto& file = playlist[trackIndex];
+        bool ok = playerAudio.loadFile(file);
+
+        if (ok)
+        {
+            currentTrackIndex = trackIndex;
+            metadatalabel.setText("Playing: " + file.getFileName(), juce::dontSendNotification);
+
+            thumbnail.clear();
+            auto source = std::make_unique<juce::FileInputSource>(file);
+            if (source)
+            {
+                thumbnail.setSource(source.release());
+            }
+
+            playlistTable.selectRow(currentTrackIndex);
+            repaint();
+        }
+        else
+        {
+            metadatalabel.setText("Failed to load: " + file.getFileName(), juce::dontSendNotification);
+        }
+    }
+}
+
+void PlayerGUI::selectNextTrack()
+{
+    if (playlist.size() > 0 && currentTrackIndex < playlist.size() - 1)
+    {
+        loadTrack(currentTrackIndex + 1);
+    }
+}
+
+void PlayerGUI::selectPreviousTrack()
+{
+    if (playlist.size() > 0 && currentTrackIndex > 0)
+    {
+        loadTrack(currentTrackIndex - 1);
+    }
 }
 
 void PlayerGUI::prepareToPlay(int samplesPerBlockExpected, double sampleRate)
@@ -108,4 +381,62 @@ void PlayerGUI::getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFi
 void PlayerGUI::releaseResources()
 {
     playerAudio.releaseResources();
+}
+
+void PlayerGUI::changeListenerCallback(juce::ChangeBroadcaster* source)
+{
+    if (source == &thumbnail)
+        repaint();
+    else if (source == &playerAudio)
+        repaint();
+}
+
+// TableListBoxModel implementations
+int PlayerGUI::getNumRows()
+{
+    return playlist.size();
+}
+
+void PlayerGUI::paintRowBackground(juce::Graphics& g, int rowNumber, int width, int height, bool rowIsSelected)
+{
+    if (rowIsSelected)
+        g.fillAll(juce::Colours::purple.withAlpha(0.5f));
+    else if (rowNumber == currentTrackIndex)
+        g.fillAll(juce::Colours::darkblue.withAlpha(0.3f));
+    else
+        g.fillAll(rowNumber % 2 ? juce::Colour(50, 50, 60) : juce::Colour(40, 40, 50));
+}
+
+void PlayerGUI::paintCell(juce::Graphics& g, int rowNumber, int columnId, int width, int height, bool rowIsSelected)
+{
+    g.setColour(juce::Colours::white);
+    g.setFont(14.0f);
+
+    if (rowNumber < playlist.size())
+    {
+        juce::String text;
+        if (columnId == 1) // Track number
+        {
+            text = juce::String(rowNumber + 1);
+        }
+        else if (columnId == 2) // Filename
+        {
+            text = playlist[rowNumber].getFileName();
+        }
+
+        g.drawText(text, 2, 0, width - 4, height, juce::Justification::centredLeft, true);
+    }
+}
+
+void PlayerGUI::cellClicked(int rowNumber, int columnId, const juce::MouseEvent& e)
+{
+    playlistTable.selectRow(rowNumber);
+}
+
+void PlayerGUI::cellDoubleClicked(int rowNumber, int columnId, const juce::MouseEvent& e)
+{
+    if (rowNumber >= 0 && rowNumber < playlist.size())
+    {
+        loadTrack(rowNumber);
+    }
 }

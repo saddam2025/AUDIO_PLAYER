@@ -2,6 +2,7 @@
 
 MainComponent::MainComponent()
 {
+
     addAndMakeVisible(&playerGUI);
     setSize(600, 200);
     setAudioChannels(0, 2);

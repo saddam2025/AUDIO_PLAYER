@@ -4,7 +4,9 @@
 
 class PlayerGUI : public juce::Component,
     public juce::Button::Listener,
-    public juce::Slider::Listener
+    public juce::Slider::Listener,
+    public juce::ChangeListener,
+    public juce::TableListBoxModel
 {
 public:
     PlayerGUI();
@@ -20,24 +22,53 @@ public:
     void getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill);
     void releaseResources();
 
+    // TableListBoxModel overrides for playlist
+    int getNumRows() override;
+    void paintRowBackground(juce::Graphics& g, int rowNumber, int width, int height, bool rowIsSelected) override;
+    void paintCell(juce::Graphics& g, int rowNumber, int columnId, int width, int height, bool rowIsSelected) override;
+    void cellClicked(int rowNumber, int columnId, const juce::MouseEvent& e) override;
+    void cellDoubleClicked(int rowNumber, int columnId, const juce::MouseEvent& e) override;
+
 private:
+    void changeListenerCallback(juce::ChangeBroadcaster* source) override;
+    void loadTrack(int trackIndex);
+    void selectNextTrack();
+    void selectPreviousTrack();
+
     PlayerAudio playerAudio;
 
-    juce::TextButton loadButton{ "Load" };
+    // Buttons
+    juce::TextButton loadButton{ "Load File" };
+    juce::TextButton loadMultipleButton{ "Load Multiple" };
     juce::TextButton restartButton{ "Restart" };
     juce::TextButton stopButton{ "Stop" };
     juce::TextButton gotostartButton{ "Go to Start" };
     juce::TextButton endButton{ "End" };
-    std::unique_ptr<juce::FileChooser> fileChooser;
-    juce::Slider volumeSlider;
-
     juce::TextButton playButton{ "Play" };
     juce::TextButton pauseButton{ "Pause" };
     juce::TextButton muteButton{ "Mute" };
+    juce::TextButton loopButton{ "Loop" };
+    juce::TextButton nextTrackButton{ "Next" };
+    juce::TextButton prevTrackButton{ "Previous" };
+    juce::TextButton clearPlaylistButton{ "Clear Playlist" };
+    juce::TextButton removeTrackButton{ "Remove Track" };
+
+    std::unique_ptr<juce::FileChooser> fileChooser;
+    juce::Slider volumeSlider;
+    juce::Slider speedSlider;
+    juce::Label volumeLabel;
+    juce::Label speedLabel;
+
     bool isMuted = false;
     double lastVolume = 0.5;
 
-    juce::TextButton loopButton{ "Loop" };
+    juce::AudioFormatManager formatManager;
+    juce::AudioThumbnailCache thumbnailCache{ 10 };
+    juce::AudioThumbnail thumbnail{ 512, formatManager, thumbnailCache };
+    juce::Label metadatalabel;
 
-
+    // Playlist components
+    juce::TableListBox playlistTable;
+    juce::Array<juce::File> playlist;
+    int currentTrackIndex = -1;
 };

@@ -1,7 +1,9 @@
 #pragma once
 #include <JuceHeader.h>
 
-class PlayerAudio : public juce::Timer
+class PlayerAudio : public juce::AudioSource,
+    public juce::Timer,
+    public juce::ChangeBroadcaster
 {
 public:
     PlayerAudio();
@@ -15,17 +17,33 @@ public:
     void setGain(float gain);
     void setLooping(bool shouldLoop);
     bool loadFile(const juce::File& file);
+    juce::String getDisplayInfo() const;
+    void prepareToPlay(int samplesPerBlockExpected, double sampleRate) override;
+    void getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill) override;
+    void releaseResources() override;
+    void setSpeed(double ratio);
 
-    void prepareToPlay(int samplesPerBlockExpected, double sampleRate);
-    void getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill);
-    void releaseResources();
+    juce::File getCurrentFile() const { return currentFile; }
 
-    void timerCallback() override;
+    double getCurrentPosition() const { return transportSource.getCurrentPosition(); }
+    double getTotalLength() const { return transportSource.getLengthInSeconds(); }
+
 
 private:
+    void timerCallback() override;
     juce::AudioFormatManager formatManager;
     std::unique_ptr<juce::AudioFormatReaderSource> readerSource;
     juce::AudioTransportSource transportSource;
-
+    std::unique_ptr<juce::ResamplingAudioSource> resampleSource;
+    juce::File currentFile;
+    juce::String currentFileTitle;
+    juce::String currentFileArtist;
+    juce::String currentFileDuration;
+    juce::String currentFilename;
+    juce::CriticalSection lock;
     bool isLooping = false;
+
+    // Store audio parameters for re-preparing sources when loading new files
+    int currentBlockSize = 0;
+    double currentSampleRate = 0.0;
 };
