@@ -60,6 +60,14 @@ PlayerGUI::PlayerGUI()
     addAndMakeVisible(playlistTable);
     thumbnail.addChangeListener(this);
     playerAudio.addChangeListener(this);
+    addAndMakeVisible(positionSlider);
+    positionSlider.setRange(0.0, 1.0);
+    positionSlider.addListener(this);
+
+    addAndMakeVisible(positionLabel);
+    positionLabel.setText("00:00 / 00:00", juce::dontSendNotification);
+    startTimer(100);
+   
 }
 
 PlayerGUI::~PlayerGUI() {}
@@ -97,6 +105,7 @@ void PlayerGUI::paint(juce::Graphics& g)
 
 void PlayerGUI::resized()
 {
+   
     int y = 20;
     metadatalabel.setBounds(450 , 20, getWidth(), 30);
     loadButton.setBounds(20, y, 100, 40);
@@ -126,6 +135,8 @@ void PlayerGUI::resized()
     speedLabel.setBounds(20, y, 80, 30);
     speedSlider.setBounds(100, y, getWidth() - 120, 30);
     playlistTable.setBounds(20, getHeight() - 180, getWidth() - 40, 160);
+    positionSlider.setBounds(20, 200, getWidth() - 40, 20);
+    positionLabel.setBounds(20, 225, getWidth() - 40, 20);
 }
 
 void PlayerGUI::buttonClicked(juce::Button* button)
@@ -293,6 +304,12 @@ void PlayerGUI::sliderValueChanged(juce::Slider* slider)
     {
         playerAudio.setSpeed(slider->getValue());
     }
+    else if (slider == &positionSlider)
+    {
+        double newPos = positionSlider.getValue() * playerAudio.getLength();
+        playerAudio.setPosition(newPos);
+    }
+    
 }
 
 void PlayerGUI::loadTrack(int trackIndex)
@@ -403,10 +420,40 @@ void PlayerGUI::cellClicked(int rowNumber, int columnId, const juce::MouseEvent&
     playlistTable.selectRow(rowNumber);
 }
 
+
 void PlayerGUI::cellDoubleClicked(int rowNumber, int columnId, const juce::MouseEvent& e)
 {
     if (rowNumber >= 0 && rowNumber < playlist.size())
     {
         loadTrack(rowNumber);
+    }
+    double pos = playerAudio.getPosition();
+    double len = playerAudio.getLength();
+    if (len > 0)
+    {
+        positionSlider.setValue(pos / len, juce::dontSendNotification);
+        positionLabel.setText(juce::String(pos, 2) + " / " + juce::String(len, 2), juce::dontSendNotification);
+    }
+   
+    }
+void PlayerGUI::timerCallback() noexcept
+{
+    double pos = playerAudio.getCurrentPosition();
+    double len = playerAudio.getTotalLength();
+
+    if (len > 0)
+    {
+        positionSlider.setValue(pos / len, juce::dontSendNotification);
+
+        int posMinutes = (int)(pos / 60);
+        int posSeconds = (int)fmod(pos, 60);
+        int lenMinutes = (int)(len / 60);
+        int lenSeconds = (int)fmod(len, 60);
+
+        positionLabel.setText(
+            juce::String::formatted("%02d:%02d / %02d:%02d",
+                posMinutes, posSeconds, lenMinutes, lenSeconds),
+            juce::dontSendNotification
+        );
     }
 }

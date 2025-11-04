@@ -130,3 +130,22 @@ void PlayerAudio::setSpeed(double ratio)
     if (resampleSource)
         resampleSource->setResamplingRatio(ratio);
 }
+double PlayerAudio::getLength() const
+{
+    if (readerSource.get() != nullptr && readerSource->getAudioFormatReader() != nullptr)
+    {
+        auto* reader = readerSource->getAudioFormatReader();
+        return reader->lengthInSamples / reader->sampleRate;
+    }
+    return 0.0;
+}
+
+double PlayerAudio::getPosition() const
+{
+    return transportSource.getCurrentPosition();
+}
+
+void PlayerAudio::setPosition(double newPosition)
+{
+    transportSource.setPosition(newPosition);
+}

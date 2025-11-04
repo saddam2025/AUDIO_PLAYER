@@ -7,6 +7,9 @@ class PlayerAudio : public juce::AudioSource,
 {
 public:
     PlayerAudio();
+    double getLength() const;
+    double getPosition() const;
+    void setPosition(double newPosition);
     void goToStart();
     void goToEnd();
     void play();

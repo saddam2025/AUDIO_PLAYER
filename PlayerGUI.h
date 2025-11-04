@@ -2,11 +2,13 @@
 #include <JuceHeader.h>
 #include "PlayerAudio.h"
 
-class PlayerGUI : public juce::Component,
+class PlayerGUI :
+    public juce::Component,
     public juce::Button::Listener,
     public juce::Slider::Listener,
     public juce::ChangeListener,
-    public juce::TableListBoxModel
+    public juce::TableListBoxModel,
+    public juce::Timer
 {
 public:
     PlayerGUI();
@@ -24,6 +26,7 @@ public:
     void paintCell(juce::Graphics& g, int rowNumber, int columnId, int width, int height, bool rowIsSelected) override;
     void cellClicked(int rowNumber, int columnId, const juce::MouseEvent& e) override;
     void cellDoubleClicked(int rowNumber, int columnId, const juce::MouseEvent& e) override;
+    void timerCallback() noexcept override;
 
 private:
     void changeListenerCallback(juce::ChangeBroadcaster* source) override;
@@ -59,4 +62,6 @@ private:
     juce::TableListBox playlistTable;
     juce::Array<juce::File> playlist;
     int currentTrackIndex = -1;
+    juce::Slider positionSlider;
+    juce::Label positionLabel;
 };
