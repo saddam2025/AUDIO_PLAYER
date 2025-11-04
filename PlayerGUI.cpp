@@ -336,7 +336,7 @@ void PlayerGUI::loadTrack(int trackIndex)
         }
         else
         {
-            metadatalabel.setText("Failed to load: " + file.getFileName(), juce::dontSendNotification);
+            metadatalabel.setText(playerAudio.getDisplayInfo(), juce::dontSendNotification);
         }
     }
 }
