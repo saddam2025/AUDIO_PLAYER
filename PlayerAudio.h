@@ -7,7 +7,6 @@ class PlayerAudio : public juce::AudioSource,
 {
 public:
     PlayerAudio();
-
     void goToStart();
     void goToEnd();
     void play();
@@ -22,13 +21,9 @@ public:
     void getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill) override;
     void releaseResources() override;
     void setSpeed(double ratio);
-
     juce::File getCurrentFile() const { return currentFile; }
-
     double getCurrentPosition() const { return transportSource.getCurrentPosition(); }
     double getTotalLength() const { return transportSource.getLengthInSeconds(); }
-
-
 private:
     void timerCallback() override;
     juce::AudioFormatManager formatManager;
@@ -42,8 +37,6 @@ private:
     juce::String currentFilename;
     juce::CriticalSection lock;
     bool isLooping = false;
-
-    // Store audio parameters for re-preparing sources when loading new files
     int currentBlockSize = 0;
     double currentSampleRate = 0.0;
 };
