@@ -4,7 +4,6 @@ PlayerGUI::PlayerGUI()
 {
     formatManager.registerBasicFormats();
 
-    // Add all buttons to the component
     for (auto* btn : { &loadButton, &loadMultipleButton, &restartButton, &stopButton,
                        &playButton, &pauseButton, &muteButton, &loopButton,
                        &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
@@ -15,52 +14,36 @@ PlayerGUI::PlayerGUI()
     }
 
     loopButton.setClickingTogglesState(true);
-
-    // Volume slider setup
     volumeSlider.setRange(0.0, 1.0, 0.01);
     volumeSlider.setValue(0.5);
     volumeSlider.addListener(this);
     addAndMakeVisible(volumeSlider);
-
-    // Speed slider setup
     speedSlider.setRange(0.5, 2.0, 0.01);
     speedSlider.setValue(1.0);
     speedSlider.addListener(this);
     addAndMakeVisible(speedSlider);
-
-    // Labels setup
     volumeLabel.setText("Volume", juce::dontSendNotification);
     volumeLabel.attachToComponent(&volumeSlider, true);
     addAndMakeVisible(volumeLabel);
-
     speedLabel.setText("Speed", juce::dontSendNotification);
     speedLabel.attachToComponent(&speedSlider, true);
     addAndMakeVisible(speedLabel);
-
     volumeLabel.setColour(juce::Label::textColourId, juce::Colours::white);
     speedLabel.setColour(juce::Label::textColourId, juce::Colours::white);
     volumeLabel.setFont(juce::Font(16.0f, juce::Font::bold));
     speedLabel.setFont(juce::Font(16.0f, juce::Font::bold));
-
     setOpaque(true);
-
-    // Slider colors
     volumeSlider.setColour(juce::Slider::thumbColourId, juce::Colours::mediumpurple);
     volumeSlider.setColour(juce::Slider::trackColourId, juce::Colours::purple);
     volumeSlider.setColour(juce::Slider::backgroundColourId, juce::Colours::darkgrey);
-
     speedSlider.setColour(juce::Slider::thumbColourId, juce::Colours::orchid);
     speedSlider.setColour(juce::Slider::trackColourId, juce::Colours::mediumorchid);
     speedSlider.setColour(juce::Slider::backgroundColourId, juce::Colours::darkgrey);
-
-    // Metadata label
     metadatalabel.setColour(juce::Label::textColourId, juce::Colours::purple);
     metadatalabel.setFont(juce::Font(20.0f, juce::Font::bold));
     metadatalabel.setJustificationType(juce::Justification::centred);
     metadatalabel.setText("No file loaded", juce::dontSendNotification);
     addAndMakeVisible(metadatalabel);
-
-    // Button colors
     for (auto* btn : { &loadButton, &loadMultipleButton, &restartButton, &stopButton,
                        &playButton, &pauseButton, &muteButton, &loopButton,
                        &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
@@ -69,15 +52,12 @@ PlayerGUI::PlayerGUI()
         btn->setColour(juce::TextButton::buttonColourId, juce::Colour(70, 40, 120));
         btn->setColour(juce::TextButton::textColourOffId, juce::Colours::white);
     }
-
-    // Playlist table setup
     playlistTable.setModel(this);
     playlistTable.getHeader().addColumn("Track", 1, 50, 50, -1, juce::TableHeaderComponent::notResizable);
     playlistTable.getHeader().addColumn("Filename", 2, 300, 100, -1, juce::TableHeaderComponent::notResizable);
     playlistTable.setColour(juce::ListBox::backgroundColourId, juce::Colour(40, 40, 50));
     playlistTable.setColour(juce::ListBox::outlineColourId, juce::Colours::purple);
     addAndMakeVisible(playlistTable);
-
     thumbnail.addChangeListener(this);
     playerAudio.addChangeListener(this);
 }
@@ -91,7 +71,7 @@ void PlayerGUI::paint(juce::Graphics& g)
     int controlAreaHeight = 220;
     auto waveformArea = getLocalBounds()
         .withTop(controlAreaHeight)
-        .withBottom(getHeight() - 200) // Leave space for playlist
+        .withBottom(getHeight() - 200) 
         .reduced(20, 10);
 
     if (thumbnail.getTotalLength() > 0.0)
@@ -118,9 +98,7 @@ void PlayerGUI::paint(juce::Graphics& g)
 void PlayerGUI::resized()
 {
     int y = 20;
-    metadatalabel.setBounds(getWidth() - 250, 20, 230, 30);
-
-    // First row of buttons
+    metadatalabel.setBounds(450 , 20, getWidth(), 30);
     loadButton.setBounds(20, y, 100, 40);
     loadMultipleButton.setBounds(130, y, 120, 40);
     playButton.setBounds(260, y, 80, 40);
@@ -128,7 +106,6 @@ void PlayerGUI::resized()
     stopButton.setBounds(440, y, 80, 40);
 
     y += 50;
-    // Second row
     restartButton.setBounds(20, y, 100, 40);
     muteButton.setBounds(130, y, 80, 40);
     loopButton.setBounds(220, y, 80, 40);
@@ -136,23 +113,18 @@ void PlayerGUI::resized()
     endButton.setBounds(420, y, 80, 40);
 
     y += 50;
-    // Third row - playlist controls
     prevTrackButton.setBounds(20, y, 100, 40);
     nextTrackButton.setBounds(130, y, 100, 40);
     removeTrackButton.setBounds(240, y, 120, 40);
     clearPlaylistButton.setBounds(370, y, 130, 40);
 
     y += 50;
-    // Volume slider
     volumeLabel.setBounds(20, y, 80, 30);
     volumeSlider.setBounds(100, y, getWidth() - 120, 30);
 
     y += 50;
-    // Speed slider
     speedLabel.setBounds(20, y, 80, 30);
     speedSlider.setBounds(100, y, getWidth() - 120, 30);
-
-    // Playlist table at the bottom
     playlistTable.setBounds(20, getHeight() - 180, getWidth() - 40, 160);
 }
 
@@ -390,8 +362,6 @@ void PlayerGUI::changeListenerCallback(juce::ChangeBroadcaster* source)
     else if (source == &playerAudio)
         repaint();
 }
-
-// TableListBoxModel implementations
 int PlayerGUI::getNumRows()
 {
     return playlist.size();
@@ -415,11 +385,11 @@ void PlayerGUI::paintCell(juce::Graphics& g, int rowNumber, int columnId, int wi
     if (rowNumber < playlist.size())
     {
         juce::String text;
-        if (columnId == 1) // Track number
+        if (columnId == 1) 
         {
             text = juce::String(rowNumber + 1);
         }
-        else if (columnId == 2) // Filename
+        else if (columnId == 2) 
         {
             text = playlist[rowNumber].getFileName();
         }
