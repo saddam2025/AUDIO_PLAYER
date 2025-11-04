@@ -14,15 +14,11 @@ public:
 
     void paint(juce::Graphics& g) override;
     void resized() override;
-
     void buttonClicked(juce::Button* button) override;
     void sliderValueChanged(juce::Slider* slider) override;
-
     void prepareToPlay(int samplesPerBlockExpected, double sampleRate);
     void getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill);
     void releaseResources();
-
-    // TableListBoxModel overrides for playlist
     int getNumRows() override;
     void paintRowBackground(juce::Graphics& g, int rowNumber, int width, int height, bool rowIsSelected) override;
     void paintCell(juce::Graphics& g, int rowNumber, int columnId, int width, int height, bool rowIsSelected) override;
@@ -34,10 +30,7 @@ private:
     void loadTrack(int trackIndex);
     void selectNextTrack();
     void selectPreviousTrack();
-
     PlayerAudio playerAudio;
-
-    // Buttons
     juce::TextButton loadButton{ "Load File" };
     juce::TextButton loadMultipleButton{ "Load Multiple" };
     juce::TextButton restartButton{ "Restart" };
@@ -52,22 +45,17 @@ private:
     juce::TextButton prevTrackButton{ "Previous" };
     juce::TextButton clearPlaylistButton{ "Clear Playlist" };
     juce::TextButton removeTrackButton{ "Remove Track" };
-
     std::unique_ptr<juce::FileChooser> fileChooser;
     juce::Slider volumeSlider;
     juce::Slider speedSlider;
     juce::Label volumeLabel;
     juce::Label speedLabel;
-
     bool isMuted = false;
     double lastVolume = 0.5;
-
     juce::AudioFormatManager formatManager;
     juce::AudioThumbnailCache thumbnailCache{ 10 };
     juce::AudioThumbnail thumbnail{ 512, formatManager, thumbnailCache };
     juce::Label metadatalabel;
-
-    // Playlist components
     juce::TableListBox playlistTable;
     juce::Array<juce::File> playlist;
     int currentTrackIndex = -1;
