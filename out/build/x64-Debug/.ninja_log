@@ -59,3 +59,26 @@
 95848	145051	7839925436489154	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_processors/juce_audio_processors.cpp.obj	456d8f30746ca9cd
 145053	152090	7839925928523494	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7
 163	1400	7839935575450015	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+163	1356	7840040048014304	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1388	1794	7840040060257403	CMakeFiles/GuiAppExample_rc_lib.dir/GuiAppExample_artefacts/JuceLibraryCode/GuiAppExample_resources.rc.res	bcb7b16c2e41f1ec
+1854	44682	7840040064918580	CMakeFiles/GuiAppExample.dir/PlayerAudio.cpp.obj	2f73db4fea2294ae
+1798	44877	7840040064358461	CMakeFiles/GuiAppExample.dir/Main.cpp.obj	2772f2c560ff22d9
+1820	45066	7840040064578488	CMakeFiles/GuiAppExample.dir/MainComponent.cpp.obj	e7a625ccc418a20f
+1902	45219	7840040065398724	CMakeFiles/GuiAppExample.dir/PlayerGUI.cpp.obj	cfe0a787e6e62487
+45070	47956	7840040497077916	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.obj	76a19df1b8485feb
+1928	51252	7840040065658788	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_gui_extra/juce_gui_extra.cpp.obj	165def0a0f411ca2
+51254	52199	7840040558923541	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.obj	fbf25766fc9c6187
+45222	67171	7840040498598276	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_events/juce_events.cpp.obj	b39cb1ea5da11e04
+52201	68393	7840040568385931	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_data_structures/juce_data_structures.cpp.obj	1e6b15aa345df9a9
+47958	83328	7840040525965194	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_core/juce_core.cpp.obj	231854a4fea5f484
+67172	94715	7840040718103824	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_basics/juce_audio_basics.cpp.obj	a979b445880ec544
+68395	101003	7840040730326925	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_formats/juce_audio_formats.cpp.obj	1cbe0b3c4428d073
+83330	129271	7840040879744734	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_devices/juce_audio_devices.cpp.obj	e8adc9a96a91b598
+129272	130237	7840041339100907	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_processors/juce_audio_processors_ara.cpp.obj	3dbdd3d76c9916a4
+130238	130905	7840041348763352	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.obj	c1db2850992c645c
+44684	136839	7840040493216953	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_graphics/juce_graphics.cpp.obj	9091764d07878098
+94717	150162	7840040993553520	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_utils/juce_audio_utils.cpp.obj	9dd0a768e5981816
+44879	151830	7840040495177456	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.obj	c9588b83cabee468
+1976	156844	7840040066138894	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_gui_basics/juce_gui_basics.cpp.obj	e9edcf3c747cdc50
+101005	159755	7840041056429454	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_processors/juce_audio_processors.cpp.obj	456d8f30746ca9cd
+159757	165161	7840041643947958	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7

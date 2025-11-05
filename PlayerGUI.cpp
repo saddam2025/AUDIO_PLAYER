@@ -135,8 +135,8 @@ void PlayerGUI::resized()
     speedLabel.setBounds(20, y, 80, 30);
     speedSlider.setBounds(100, y, getWidth() - 120, 30);
     playlistTable.setBounds(20, getHeight() - 180, getWidth() - 40, 160);
-    positionSlider.setBounds(20, 200, getWidth() - 40, 20);
-    positionLabel.setBounds(20, 225, getWidth() - 40, 20);
+    positionSlider.setBounds(20, y+50, getWidth() - 40, 20);
+    positionLabel.setBounds(20, y+75, getWidth() - 40, 20);
 }
 
 void PlayerGUI::buttonClicked(juce::Button* button)
