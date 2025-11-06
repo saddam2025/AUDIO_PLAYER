@@ -113,18 +113,26 @@ void PlayerAudio::releaseResources()
 }
 void PlayerAudio::timerCallback()
 {
-    if (isLooping && transportSource.isPlaying())
+    if (transportSource.isPlaying())
     {
-        auto songLength = transportSource.getLengthInSeconds();
         auto currentPos = transportSource.getCurrentPosition();
-        if (currentPos >= songLength && songLength > 0)
+
+        if (isSectionLooping && loopEndPoint > loopStartPoint && currentPos >= loopEndPoint)
         {
-            transportSource.setPosition(0.0);
+            transportSource.setPosition(loopStartPoint);
+        }
+        else if (isLooping && !isSectionLooping)
+        {
+            auto songLength = transportSource.getLengthInSeconds();
+            if (currentPos >= songLength && songLength > 0)
+            {
+                transportSource.setPosition(0.0);
+            }
         }
     }
+
     sendChangeMessage();
 }
-
 void PlayerAudio::setSpeed(double ratio)
 {
     if (resampleSource)
@@ -148,4 +156,17 @@ double PlayerAudio::getPosition() const
 void PlayerAudio::setPosition(double newPosition)
 {
     transportSource.setPosition(newPosition);
+}
+void PlayerAudio::setSectionLooping(bool shouldSectionLoop)
+{
+    isSectionLooping = shouldSectionLoop;
+}
+
+void PlayerAudio::setLoopPoints(double startInSeconds, double endInSeconds)
+{
+    if (startInSeconds < endInSeconds)
+    {
+        loopStartPoint = startInSeconds;
+        loopEndPoint = endInSeconds;
+    }
 }

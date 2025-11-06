@@ -3,11 +3,12 @@
 PlayerGUI::PlayerGUI()
 {
     formatManager.registerBasicFormats();
-
     for (auto* btn : { &loadButton, &loadMultipleButton, &restartButton, &stopButton,
-                       &playButton, &pauseButton, &muteButton, &loopButton,
-                       &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
-                       &clearPlaylistButton, &removeTrackButton })
+                        &playButton, &pauseButton, &muteButton, &loopButton,
+                        &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
+                        &clearPlaylistButton, &removeTrackButton,
+                        &setLoopStartButton, &setLoopEndButton, &clearLoopButton })
+
     {
         btn->addListener(this);
         addAndMakeVisible(btn);
@@ -45,9 +46,10 @@ PlayerGUI::PlayerGUI()
     metadatalabel.setText("No file loaded", juce::dontSendNotification);
     addAndMakeVisible(metadatalabel);
     for (auto* btn : { &loadButton, &loadMultipleButton, &restartButton, &stopButton,
-                       &playButton, &pauseButton, &muteButton, &loopButton,
-                       &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
-                       &clearPlaylistButton, &removeTrackButton })
+                     &playButton, &pauseButton, &muteButton, &loopButton,
+                     &endButton, &gotostartButton, &nextTrackButton, &prevTrackButton,
+                     &clearPlaylistButton, &removeTrackButton,
+                     &setLoopStartButton, &setLoopEndButton, &clearLoopButton })
     {
         btn->setColour(juce::TextButton::buttonColourId, juce::Colour(70, 40, 120));
         btn->setColour(juce::TextButton::textColourOffId, juce::Colours::white);
@@ -76,12 +78,25 @@ void PlayerGUI::paint(juce::Graphics& g)
 {
     g.fillAll(juce::Colour(25, 25, 35));
 
-    int controlAreaHeight = 220;
+    int controlAreaHeight = 350;
     auto waveformArea = getLocalBounds()
         .withTop(controlAreaHeight)
         .withBottom(getHeight() - 200) 
         .reduced(20, 10);
+    if (sectionLoopIsActive && guiLoopEnd > guiLoopStart)
+    {
+        auto audioLength = playerAudio.getTotalLength();
+        if (audioLength > 0.0)
+        {
+            auto xStart = waveformArea.getX() + (int)(waveformArea.getWidth() * (guiLoopStart / audioLength));
+            auto xEnd = waveformArea.getX() + (int)(waveformArea.getWidth() * (guiLoopEnd / audioLength));
+            g.setColour(juce::Colours::white.withAlpha(0.2f));
+            g.fillRect(xStart, waveformArea.getY(), xEnd - xStart, waveformArea.getHeight());
 
+            g.setColour(juce::Colours::limegreen);
+            g.drawLine((float)xStart, (float)waveformArea.getY(), (float)xStart, (float)waveformArea.getBottom(), 2.0f);    g.drawLine((float)xEnd, (float)waveformArea.getY(), (float)xEnd, (float)waveformArea.getBottom(), 2.0f);
+        }
+    }
     if (thumbnail.getTotalLength() > 0.0)
     {
         g.setColour(juce::Colours::lightblue);
@@ -134,6 +149,16 @@ void PlayerGUI::resized()
     y += 50;
     speedLabel.setBounds(20, y, 80, 30);
     speedSlider.setBounds(100, y, getWidth() - 120, 30);
+
+    int loopButtonY = y + 105;
+    int loopButtonWidth = 100;
+    int loopButtonGap = 10;
+    int totalLoopWidth = (loopButtonWidth * 3) + (loopButtonGap * 2);
+    int loopStartX = (getWidth() - totalLoopWidth) / 2;
+
+    setLoopStartButton.setBounds(loopStartX, loopButtonY, loopButtonWidth, 30);
+    setLoopEndButton.setBounds(loopStartX + loopButtonWidth + loopButtonGap, loopButtonY, loopButtonWidth, 30);
+    clearLoopButton.setBounds(loopStartX + (loopButtonWidth + loopButtonGap) * 2, loopButtonY, loopButtonWidth, 30);
     playlistTable.setBounds(20, getHeight() - 180, getWidth() - 40, 160);
     positionSlider.setBounds(20, y+50, getWidth() - 40, 20);
     positionLabel.setBounds(20, y+75, getWidth() - 40, 20);
@@ -285,6 +310,39 @@ void PlayerGUI::buttonClicked(juce::Button* button)
     {
         playerAudio.setLooping(loopButton.getToggleState());
     }
+
+    else if (button == &setLoopStartButton)
+    {
+        guiLoopStart = playerAudio.getCurrentPosition();
+
+        if (guiLoopStart >= guiLoopEnd)
+            guiLoopEnd = playerAudio.getTotalLength();
+        playerAudio.setLoopPoints(guiLoopStart, guiLoopEnd);
+        playerAudio.setSectionLooping(true);
+        sectionLoopIsActive = true;
+        repaint();
+        }
+    else if (button == &setLoopEndButton)
+    {
+        guiLoopEnd = playerAudio.getCurrentPosition();
+
+        if (guiLoopEnd <= guiLoopStart)
+            guiLoopStart = 0.0;
+        playerAudio.setLoopPoints(guiLoopStart, guiLoopEnd);
+        playerAudio.setSectionLooping(true);
+        sectionLoopIsActive = true;
+        repaint();
+    }
+    else if (button == &clearLoopButton)
+    {
+        playerAudio.setSectionLooping(false);
+        sectionLoopIsActive = false;
+        guiLoopStart = 0.0;
+        guiLoopEnd = 0.0;
+        repaint();
+    }
+
+
 }
 
 void PlayerGUI::sliderValueChanged(juce::Slider* slider)

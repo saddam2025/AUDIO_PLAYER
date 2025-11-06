@@ -47,6 +47,9 @@ private:
     juce::TextButton nextTrackButton{ "Next" };
     juce::TextButton prevTrackButton{ "Previous" };
     juce::TextButton clearPlaylistButton{ "Clear Playlist" };
+    juce::TextButton setLoopStartButton{ "Set Start" };
+    juce::TextButton setLoopEndButton{ "Set End" };
+    juce::TextButton clearLoopButton{ "Clear Loop" };
     juce::TextButton removeTrackButton{ "Remove Track" };
     std::unique_ptr<juce::FileChooser> fileChooser;
     juce::Slider volumeSlider;
@@ -64,4 +67,8 @@ private:
     int currentTrackIndex = -1;
     juce::Slider positionSlider;
     juce::Label positionLabel;
+    double guiLoopStart = 0.0;
+    double guiLoopEnd = 0.0;
+    bool sectionLoopIsActive = false;
+
 };

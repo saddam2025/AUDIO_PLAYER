@@ -18,6 +18,8 @@ public:
     void restart();
     void setGain(float gain);
     void setLooping(bool shouldLoop);
+    void setSectionLooping(bool shouldSectionLoop);
+    void setLoopPoints(double startInSeconds, double endInSeconds);
     bool loadFile(const juce::File& file);
     juce::String getDisplayInfo() const;
     void prepareToPlay(int samplesPerBlockExpected, double sampleRate) override;
@@ -27,6 +29,7 @@ public:
     juce::File getCurrentFile() const { return currentFile; }
     double getCurrentPosition() const { return transportSource.getCurrentPosition(); }
     double getTotalLength() const { return transportSource.getLengthInSeconds(); }
+   
 private:
     void timerCallback() override;
     juce::AudioFormatManager formatManager;
@@ -42,4 +45,8 @@ private:
     bool isLooping = false;
     int currentBlockSize = 0;
     double currentSampleRate = 0.0;
+    bool isSectionLooping = false;
+    double loopStartPoint = 0.0;
+    double loopEndPoint = 0.0;
+
 };
