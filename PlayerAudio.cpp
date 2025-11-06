@@ -45,6 +45,8 @@ bool PlayerAudio::loadFile(const juce::File& file)
         DBG("PlayerAudio::loadFile -> createReaderFor returned nullptr (unsupported format?)");
         return false;
     }
+    const juce::ScopedLock fileLoadLock(lock);
+
     transportSource.stop();
     transportSource.setSource(nullptr);
     readerSource.reset();
@@ -92,6 +94,8 @@ juce::String PlayerAudio::getDisplayInfo() const
 }
 void PlayerAudio::prepareToPlay(int samplesPerBlockExpected, double sampleRate)
 {
+    const juce::ScopedLock fileLoadLock(lock);
+
     currentBlockSize = samplesPerBlockExpected;
     currentSampleRate = sampleRate;
     transportSource.prepareToPlay(samplesPerBlockExpected, sampleRate);
@@ -100,6 +104,8 @@ void PlayerAudio::prepareToPlay(int samplesPerBlockExpected, double sampleRate)
 }
 void PlayerAudio::getNextAudioBlock(const juce::AudioSourceChannelInfo& bufferToFill)
 {
+    const juce::ScopedLock fileLoadLock(lock);
+
     if (resampleSource)
         resampleSource->getNextAudioBlock(bufferToFill);
     else
@@ -113,6 +119,8 @@ void PlayerAudio::releaseResources()
 }
 void PlayerAudio::timerCallback()
 {
+    const juce::ScopedLock fileLoadLock(lock);
+
     if (transportSource.isPlaying())
     {
         auto currentPos = transportSource.getCurrentPosition();
@@ -140,6 +148,8 @@ void PlayerAudio::setSpeed(double ratio)
 }
 double PlayerAudio::getLength() const
 {
+    const juce::ScopedLock fileLoadLock(lock);
+
     if (readerSource.get() != nullptr && readerSource->getAudioFormatReader() != nullptr)
     {
         auto* reader = readerSource->getAudioFormatReader();

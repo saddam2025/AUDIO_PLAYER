@@ -42,6 +42,8 @@ private:
     juce::String currentFileDuration;
     juce::String currentFilename;
     juce::CriticalSection lock;
+   
+
     bool isLooping = false;
     int currentBlockSize = 0;
     double currentSampleRate = 0.0;

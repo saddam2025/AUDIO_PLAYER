@@ -34,13 +34,15 @@ private:
     void selectNextTrack();
     void selectPreviousTrack();
     PlayerAudio playerAudio;
-    juce::TextButton loadButton{ "Load File" };
+    PlayerAudio playerAudio2;
+    juce::MixerAudioSource mixerSource;
+    juce::TextButton loadButton{ "Load File 1" };
     juce::TextButton loadMultipleButton{ "Load Multiple" };
     juce::TextButton restartButton{ "Restart" };
-    juce::TextButton stopButton{ "Stop" };
+    juce::TextButton stopButton{ "Stop 1" };
     juce::TextButton gotostartButton{ "Go to Start" };
     juce::TextButton endButton{ "End" };
-    juce::TextButton playButton{ "Play" };
+    juce::TextButton playButton{ "Play 1" };
     juce::TextButton pauseButton{ "Pause" };
     juce::TextButton muteButton{ "Mute" };
     juce::TextButton loopButton{ "Loop" };
@@ -53,9 +55,13 @@ private:
     juce::TextButton removeTrackButton{ "Remove Track" };
     std::unique_ptr<juce::FileChooser> fileChooser;
     juce::Slider volumeSlider;
+    juce::Slider volumeSlider2;
+    juce::Label volumeLabel2;
     juce::Slider speedSlider;
     juce::Label volumeLabel;
     juce::Label speedLabel;
+    juce::TextButton loadTrack2Button{ "Load Track 2" };
+   
     bool isMuted = false;
     double lastVolume = 0.5;
     juce::AudioFormatManager formatManager;
@@ -70,5 +76,4 @@ private:
     double guiLoopStart = 0.0;
     double guiLoopEnd = 0.0;
     bool sectionLoopIsActive = false;
-
 };

@@ -35,3 +35,66 @@
 30640	34704	7841501784273683	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7
 130	1187	7841501929716796	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
 91	930	7841504985842656	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+168	1447	7841625978735900	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1673	24630	7841625993887173	CMakeFiles/GuiAppExample.dir/MainComponent.cpp.obj	e7a625ccc418a20f
+1649	24679	7841625993645038	CMakeFiles/GuiAppExample.dir/Main.cpp.obj	2772f2c560ff22d9
+1734	24729	7841625994487327	CMakeFiles/GuiAppExample.dir/PlayerGUI.cpp.obj	cfe0a787e6e62487
+24732	29723	7841626224473236	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7
+123	926	7841627377389497	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+89	909	7841630909107132	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+134	1199	7841640137060093	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1375	17953	7841640149472703	CMakeFiles/GuiAppExample.dir/PlayerAudio.cpp.obj	2f73db4fea2294ae
+17956	20511	7841640315278815	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7
+135	1288	7841652035116472	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1488	18758	7841652048642424	CMakeFiles/GuiAppExample.dir/PlayerGUI.cpp.obj	cfe0a787e6e62487
+18764	21146	7841652221395808	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7
+254	1743	7841672368845332	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1973	33835	7841672386035523	CMakeFiles/GuiAppExample.dir/MainComponent.cpp.obj	e7a625ccc418a20f
+1950	33926	7841672385784818	CMakeFiles/GuiAppExample.dir/Main.cpp.obj	2772f2c560ff22d9
+2046	34021	7841672386755619	CMakeFiles/GuiAppExample.dir/PlayerGUI.cpp.obj	cfe0a787e6e62487
+1998	34097	7841672386275577	CMakeFiles/GuiAppExample.dir/PlayerAudio.cpp.obj	2f73db4fea2294ae
+34099	37502	7841672707193288	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7
+189	1290	7841679410042206	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+124	1194	7841679941070798	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+118	1236	7841682825234598	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+98	1069	7841683168144033	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1077	1246	7841683177868094	clean	8c45b54705a541e8
+101	1062	7841683180950731	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1233	2862	7841683208317403	GuiAppExample_artefacts/JuceLibraryCode/GuiAppExample_resources.rc	a0f9767f11979b6c
+1233	2862	7841683208317403	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/GuiAppExample_artefacts/JuceLibraryCode/GuiAppExample_resources.rc	a0f9767f11979b6c
+2865	3300	7841683208600504	CMakeFiles/GuiAppExample_rc_lib.dir/GuiAppExample_artefacts/JuceLibraryCode/GuiAppExample_resources.rc.res	bcb7b16c2e41f1ec
+3305	3622	7841683214627000	GuiAppExample_artefacts/JuceLibraryCode/JuceHeader.h	d2b3cdb28dac3b16
+3305	3622	7841683214627000	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/GuiAppExample_artefacts/JuceLibraryCode/JuceHeader.h	d2b3cdb28dac3b16
+3689	31329	7841683216847509	CMakeFiles/GuiAppExample.dir/PlayerAudio.cpp.obj	2f73db4fea2294ae
+3762	32927	7841683217567594	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_gui_extra/juce_gui_extra.cpp.obj	165def0a0f411ca2
+3798	65705	7841683217887617	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_gui_basics/juce_gui_basics.cpp.obj	e9edcf3c747cdc50
+210	1302	7841689090846864	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1310	1409	7841689101831105	clean	8c45b54705a541e8
+101	1083	7841689104167382	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
+1261	1409	7841689117077938	GuiAppExample_artefacts/JuceLibraryCode/GuiAppExample_resources.rc	a0f9767f11979b6c
+1261	1409	7841689117077938	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/GuiAppExample_artefacts/JuceLibraryCode/GuiAppExample_resources.rc	a0f9767f11979b6c
+1411	1766	7841689117282291	CMakeFiles/GuiAppExample_rc_lib.dir/GuiAppExample_artefacts/JuceLibraryCode/GuiAppExample_resources.rc.res	bcb7b16c2e41f1ec
+1770	1956	7841689122223868	GuiAppExample_artefacts/JuceLibraryCode/JuceHeader.h	d2b3cdb28dac3b16
+1770	1956	7841689122223868	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/GuiAppExample_artefacts/JuceLibraryCode/JuceHeader.h	d2b3cdb28dac3b16
+1986	38281	7841689123053015	CMakeFiles/GuiAppExample.dir/MainComponent.cpp.obj	e7a625ccc418a20f
+1961	38370	7841689122798949	CMakeFiles/GuiAppExample.dir/Main.cpp.obj	2772f2c560ff22d9
+2017	38464	7841689123350983	CMakeFiles/GuiAppExample.dir/PlayerAudio.cpp.obj	2f73db4fea2294ae
+2058	38565	7841689123750995	CMakeFiles/GuiAppExample.dir/PlayerGUI.cpp.obj	cfe0a787e6e62487
+38466	40093	7841689487814663	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.obj	76a19df1b8485feb
+2086	44127	7841689123991041	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_gui_extra/juce_gui_extra.cpp.obj	165def0a0f411ca2
+44129	44972	7841689544418962	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.obj	fbf25766fc9c6187
+38569	55280	7841689488854759	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_events/juce_events.cpp.obj	b39cb1ea5da11e04
+44973	57807	7841689552857004	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_data_structures/juce_data_structures.cpp.obj	1e6b15aa345df9a9
+40094	68916	7841689504136416	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_core/juce_core.cpp.obj	231854a4fea5f484
+55281	77385	7841689655962011	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_basics/juce_audio_basics.cpp.obj	a979b445880ec544
+57809	83918	7841689681244749	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_formats/juce_audio_formats.cpp.obj	1cbe0b3c4428d073
+68917	104387	7841689792296959	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_devices/juce_audio_devices.cpp.obj	e8adc9a96a91b598
+104389	104876	7841690147076308	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_processors/juce_audio_processors_ara.cpp.obj	3dbdd3d76c9916a4
+104878	105546	7841690151956854	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.obj	c1db2850992c645c
+38283	121801	7841689485974462	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_graphics/juce_graphics.cpp.obj	9091764d07878098
+77387	124639	7841689877020991	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_utils/juce_audio_utils.cpp.obj	9dd0a768e5981816
+38373	125654	7841689486854563	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.obj	c9588b83cabee468
+2118	131288	7841689124311054	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_gui_basics/juce_gui_basics.cpp.obj	e9edcf3c747cdc50
+83919	131374	7841689942320136	CMakeFiles/GuiAppExample.dir/C_/Users/Elmasria/Downloads/juce-8.0.10-windows/JUCE/modules/juce_audio_processors/juce_audio_processors.cpp.obj	456d8f30746ca9cd
+131376	136446	7841690416927670	GuiAppExample_artefacts/Debug/Gui App Example.exe	63267882ba5e18e7
+200	1191	7841690655386750	C:/Users/Elmasria/source/repos/OOP-Audio-Assigment/out/build/x64-Debug/CMakeFiles/cmake.verify_globs	5cd4923aac74203a
