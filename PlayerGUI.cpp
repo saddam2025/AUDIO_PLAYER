@@ -102,11 +102,10 @@ PlayerGUI::~PlayerGUI() {}
 void PlayerGUI::paint(juce::Graphics& g)
 {
     g.fillAll(juce::Colour(25, 25, 35));
-
-    int controlAreaHeight = 400;
+    int controlAreaHeight = 300;
     auto waveformArea = getLocalBounds()
         .withTop(controlAreaHeight)
-        .withBottom(getHeight() - 200) 
+        .withBottom(getHeight() - 250)
         .reduced(20, 10);
     if (sectionLoopIsActive && guiLoopEnd > guiLoopStart)
     {
@@ -142,25 +141,22 @@ void PlayerGUI::paint(juce::Graphics& g)
         g.drawFittedText("No audio loaded", waveformArea, juce::Justification::centred, 1);
     }
 }
-
 void PlayerGUI::resized()
 {
-   
+
     int y = 20;
-    metadatalabel.setBounds(450 , 20, getWidth(), 30);
+    metadatalabel.setBounds(450, 20, getWidth() - 470, 30);
     loadButton.setBounds(20, y, 100, 40);
     loadMultipleButton.setBounds(130, y, 120, 40);
     playButton.setBounds(260, y, 80, 40);
     pauseButton.setBounds(350, y, 80, 40);
     stopButton.setBounds(440, y, 80, 40);
-
     y += 50;
     restartButton.setBounds(20, y, 100, 40);
     muteButton.setBounds(130, y, 80, 40);
     loopButton.setBounds(220, y, 80, 40);
     gotostartButton.setBounds(310, y, 100, 40);
     endButton.setBounds(420, y, 80, 40);
-
     y += 50;
     prevTrackButton.setBounds(20, y, 100, 40);
     nextTrackButton.setBounds(130, y, 100, 40);
@@ -168,31 +164,28 @@ void PlayerGUI::resized()
     clearPlaylistButton.setBounds(370, y, 130, 40);
 
     y += 50;
-    volumeLabel.setBounds(20, y, 80, 30);
-    volumeSlider.setBounds(100, y, getWidth() - 120, 30);
-
-    y += 50;
-    speedLabel.setBounds(20, y, 80, 30);
-    speedSlider.setBounds(100, y, getWidth() - 120, 30);
-    y += 50;
     volumeLabel2.setBounds(20, y, 80, 30);
     volumeSlider2.setBounds(500, 50, 150, 100);
     loadTrack2Button.setBounds(getWidth() - 120, y, 100, 30);
     positionSlider.setBounds(20, y + 50, getWidth() - 40, 20);
     positionLabel.setBounds(20, y + 75, getWidth() - 40, 20);
-
-
     int loopButtonY = y + 105;
     int loopButtonWidth = 100;
     int loopButtonGap = 10;
     int totalLoopWidth = (loopButtonWidth * 3) + (loopButtonGap * 2);
     int loopStartX = (getWidth() - totalLoopWidth) / 2;
-
     setLoopStartButton.setBounds(loopStartX, loopButtonY, loopButtonWidth, 30);
     setLoopEndButton.setBounds(loopStartX + loopButtonWidth + loopButtonGap, loopButtonY, loopButtonWidth, 30);
     clearLoopButton.setBounds(loopStartX + (loopButtonWidth + loopButtonGap) * 2, loopButtonY, loopButtonWidth, 30);
     playlistTable.setBounds(20, getHeight() - 180, getWidth() - 40, 160);
-   
+    int waveformAreaTop = y + 30 + 10;
+    int playlistHeight = 160;
+    playlistTable.setBounds(20, getHeight() - 20 - playlistHeight, getWidth() - 40, playlistHeight);
+    int waveformAreaBottom = playlistTable.getY() - 20;
+    positionSlider.setBounds(20, waveformAreaBottom - 40, getWidth() - 40, 20);
+    positionLabel.setBounds(20, waveformAreaBottom - 20, getWidth() - 40, 20);
+
+
 }
 
 void PlayerGUI::buttonClicked(juce::Button* button)
@@ -438,8 +431,7 @@ void PlayerGUI::loadTrack(int trackIndex)
         if (ok)
         {
             currentTrackIndex = trackIndex;
-            metadatalabel.setText("Playing: " + file.getFileName(), juce::dontSendNotification);
-
+            metadatalabel.setText(playerAudio.getDisplayInfo(), juce::dontSendNotification);
             thumbnail.clear();
             auto source = std::make_unique<juce::FileInputSource>(file);
             if (source)
